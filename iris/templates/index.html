@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Iris Prediction</title>
+
+    <style>
+
+        body{
+            background:#f0f0f0;
+            font-family:Arial;
+        }
+
+        .box{
+            width:400px;
+            background:white;
+            margin:50px auto;
+            padding:30px;
+            border-radius:10px;
+            text-align:center;
+            box-shadow:0px 0px 10px gray;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin:10px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        h2{
+            color:blue;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Iris Flower Prediction</h1>
+
+        <form action="/predict" method="POST">
+
+            <input type="number"
+                   step="any"
+                   name="sepal_length"
+                   placeholder="Sepal Length"
+                   required>
+
+            <input type="number"
+                   step="any"
+                   name="sepal_width"
+                   placeholder="Sepal Width"
+                   required>
+
+            <input type="number"
+                   step="any"
+                   name="petal_length"
+                   placeholder="Petal Length"
+                   required>
+
+            <input type="number"
+                   step="any"
+                   name="petal_width"
+                   placeholder="Petal Width"
+                   required>
+
+            <button type="submit">
+                Predict
+            </button>
+
+        </form>
+
+        <h2>
+            {{ prediction_text }}
+        </h2>
+
+    </div>
+
+</body>
+</html>
